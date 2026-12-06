@@ -1,0 +1,32 @@
+$ python scripts/map.py --onnx runs/20261205-180845_export_onnx_kws_fc_c6f7/kws_fc.onnx --name kws_fc
+2026-12-05 18:09:41,678 INFO kws_fc scheme A: 12 tiles, fits 32, 24, 16 by count, candidate, physical tile 136×136, bias: column offset current (assumption)
+2026-12-05 18:09:41,678 INFO kws_fc scheme B: 6 tiles, fits 32, 24, 16 by count, candidate, physical tile 136×137, bias: column offset current (assumption)
+2026-12-05 18:09:41,679 INFO routing report written to runs/20261205-180941_map_kws_fc_96c9
+
+
+$ head -25 runs/20261205-180941_map_kws_fc_96c9/routing.md
+# Routing report: kws_fc
+
+## Summary
+
+| Scheme | Tiles | Active rows | Active cols (incl. ref) | Ref cols | Utilization | Physical utilization | Fits 32 | Fits 24 | Fits 16 | Physical tile | Role |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 12 | 1492 | 1304 | 0 | 82.0 % | 72.7 % | yes | yes | yes | 136×136 | candidate |
+| B | 6 | 746 | 658 | 6 | 82.0 % | 72.1 % | yes | yes | yes | 136×137 | candidate |
+
+- Utilization = weight cells / (tiles × 128 × 128); reference and spare cells are excluded.
+- Physical utilization = weight cells / (tiles × physical rows × physical cols).
+- Bias: column offset current (assumption), added once per output column (row-tile 0 or the combiner), never per tile. Active rows contain no bias rows.
+
+ONNX opset: 17
+
+host: flatten 49 frames × 10 coefficients → 490 inputs
+
+Passes per inference: 1
+
+## Scheme A: per-layer detail
+
+### L1: 490 × 128, 8 tile(s) (8×1)
+
+- ONNX nodes: /0/Gemm, /1/Relu
+- From: host → to: L2

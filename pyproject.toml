@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ascim"
+version = "0.1.0"
+description = "ASC-CiM modeling and mapping framework"
+requires-python = ">=3.11"
+# Runtime dependencies are pinned in requirements.txt (install it first).
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["dataset: needs the real Speech Commands data under $ASCIM_DATA (skipped otherwise)"]
+filterwarnings = [
+    # known: tests export with the legacy TorchScript ONNX exporter (dynamo=False) on purpose
+    "ignore:You are using the legacy TorchScript-based ONNX export:DeprecationWarning",
+    "ignore:The feature will be removed. Please remove usage of this function:DeprecationWarning:torch.onnx",
+]

@@ -1,0 +1,21 @@
+# MLPerf Tiny quality TARGETS (not measured reference scores).
+# Source: Banbury et al., "MLPerf Tiny Benchmark", arXiv:2106.07597.
+# Check of the float baselines: reach the target, or come within `tolerance` of it.
+targets:
+  kws:
+    model: ds_cnn
+    metric: top1_accuracy
+    target: 0.90
+    tolerance: 0.01      # 1 percentage point
+  ad:
+    model: ae_640
+    metric: auc
+    target: 0.85
+    tolerance: 0.01      # 0.01 AUC
+    # Measured fp32 reference score (not the target). Aggregation, read from mlcommons/tiny at
+    # 4addd0f: the benchmark evaluation set (benchmark/evaluation/datasets/ad01/y_labels.csv) is
+    # 248 clips of IDs 01-04 (35 normal + 27 anomaly per ID), pooled into one ROC; the training
+    # code (01_test.py) instead averages the per-ID AUC over all 2459 dev test clips, and its
+    # stored results are 0.864 (Keras model) and 0.876 (fp32 TFLite). See reports/ad.
+    mlperf_float_reference: 0.88
+    mlperf_float_reference_source: "Banbury et al., MLPerf Tiny, arXiv:2106.07597 (fp32 reference AUC)"

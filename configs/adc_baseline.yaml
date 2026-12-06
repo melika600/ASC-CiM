@@ -1,0 +1,6 @@
+# ADC baseline for the L4 comparison. Fill with ONE cited source and keep the citation.
+# Energy per conversion = fom_walden_j_per_step * 2**bits
+fom_walden_j_per_step: TODO     # e.g. from the Murmann ADC survey or NeuroSim's ADC model
+citation: "TODO"
+adc_area_um2_per_column: TODO
+dac_energy_per_input_j: TODO

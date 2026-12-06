@@ -1,0 +1,17 @@
+# KWS-TC float baseline: same recipe as KWS-FC (configs/train/kws_fc_float.yaml).
+# The loss is on the logits averaged over the 20 windows; a batch is 100 clips (2000 windows).
+# Optimizer settings follow MLPerf Tiny keyword_spotting/kws_util.py.
+name: kws_tc_float
+model: kws_tc              # configs/models.yaml: per window 100 -> 64 -> 64 -> 64 -> 12; host windows + average: configs/workloads.yaml
+batchnorm: true            # BatchNorm on the hidden layers during float training; folded afterwards
+kws_config: configs/kws.yaml
+optimizer: adam            # kws_util.py / train.py
+batch_size: 100            # kws_util.py --batch_size
+epochs: 36                 # kws_util.py --epochs
+lr_schedule:               # kws_util.py step_function: [first epoch, learning rate]
+  - [0, 5.0e-4]
+  - [12, 1.0e-4]
+  - [24, 2.0e-5]
+weight_decay: 0.0
+checkpoint: best_val       # keep the epoch with the best validation accuracy (earliest on ties)
+device: cuda               # falls back to cpu if CUDA is not available

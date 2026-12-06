@@ -1,0 +1,51 @@
+# AD data pipeline: ToyADMOS ToyCar (DCASE 2020 Task 2) -> 5 x 128 log-mel = 640 inputs.
+# Reference = MLPerf Tiny, benchmark/training/anomaly_detection (get_dataset.sh, baseline.yaml,
+# common.py, 00_train.py, 01_test.py), read at mlcommons/tiny commit 4addd0f.
+# Every value below cites where it comes from. Data lives outside the repo, under $ASCIM_DATA.
+
+dataset:
+  root_env: ASCIM_DATA
+  directory: dcase2020_task2_toycar     # both archives are extracted here, as get_dataset.sh does (-d dev_data)
+  machine_type: ToyCar                  # README: "MLPerf Tiny uses the ToyCar machine type only"
+  # get_dataset.sh URL1: development dataset (train: normal clips of IDs 01-04; test: normal + anomaly, IDs 01-04)
+  dev_url: https://zenodo.org/record/3678171/files/dev_data_ToyCar.zip?download=1
+  # get_dataset.sh URL2: "additional training dataset" (train: normal clips of IDs 05-07)
+  additional_train_url: https://zenodo.org/record/3727685/files/eval_data_train_ToyCar.zip?download=1
+  train_ids: [1, 2, 3, 4, 5, 6, 7]      # 00_train.py --dev: every file of dev_data/ToyCar/train
+  test_ids: [1, 2, 3, 4]                # 01_test.py --dev: IDs found in dev_data/ToyCar/test
+
+audio:
+  sample_rate: 16000         # the data; common.py loads with sr=None (no resampling), int16 / 32768
+
+features:
+  n_fft: 1024                # baseline.yaml feature.n_fft
+  hop_length: 512            # baseline.yaml feature.hop_length
+  window: hann_periodic      # librosa.stft default (scipy get_window "hann", fftbins=True), length n_fft
+  center: true               # librosa.stft default: frame t is centred on sample t * hop_length
+  pad_mode: reflect          # librosa 0.6.0 default; only the first and last frame touch the padding,
+                             # and they are outside frame_start..frame_stop
+  power: 2.0                 # baseline.yaml feature.power
+  n_mels: 128                # baseline.yaml feature.n_mels
+  f_min: 0.0                 # librosa.filters.mel default
+  f_max: 8000.0              # librosa.filters.mel default: sample_rate / 2
+  mel_scale: slaney          # librosa.filters.mel default (htk=False), area-normalized triangles
+  log: db                    # common.py: 20 / power * log10(mel + eps): decibels, not the natural log
+  log_offset: 2.220446049250313e-16   # common.py: sys.float_info.epsilon
+  frame_start: 50            # common.py "3b take central part only": log_mel_spectrogram[:, 50:250]
+  frame_stop: 250            #   = 200 frames = 6.4 s
+  frames: 5                  # baseline.yaml feature.frames: 5 consecutive frames per vector
+  # -> 200 - 5 + 1 = 196 vectors per clip, each 5 x 128 = 640 values, index = frame * 128 + mel
+
+split:
+  validation_fraction: 0.1   # baseline.yaml fit.validation_split
+  validation_mode: keras_tail   # Keras takes the LAST 10 % of the vectors in file order, before
+                                # shuffling: with sorted file names that is the last clips of ID 07
+
+normalization:               # applied when the cache is loaded; not part of the cache key
+  mode: per_mel_bin          # per_mel_bin (128 means and stds shared by the frames) | global (one mean
+                             # and std over all bins) | none (reference)
+  source: train              # statistics from the training vectors only (validation tail excluded)
+
+deviations:                  # from the MLPerf Tiny reference; repeated in the prepare_ad.py report
+  - "Input normalization: per mel bin (128 means and stds, from the training vectors). The reference feeds the log-mel values in dB without normalization; the loss and the anomaly score are then in normalized units. Mode `none` reproduces the reference."
+  - "Log-mel values are computed in float64 and stored as float32; librosa computes in float32."

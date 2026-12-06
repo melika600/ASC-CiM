@@ -1,0 +1,24 @@
+# Quantization-aware training of AE-256S: the hardware model at the default point
+# (b_out 8, b_in 5, b_w 3, sigma 0; MSE clip and weight scale; clips calibrated at the start) trained
+# for the full length of the float recipe (100 epochs over all training vectors, Adam 1e-3 constant,
+# batch 512). Init: the BN-free float checkpoint (not a random init). Differences from the float
+# recipe: torch Adam epsilon 1e-8 (the float recipe uses the Keras 1e-7); no BatchNorm.
+workload: ad                 # autoencoder: metric = AUC (mean over machine IDs), training loss = MSE
+model: ae_256s
+schemes: [A, B]
+mode: one_at_a_time
+effects:
+  b_out: [8]                 # the default point only
+seeds: [0]
+float_runs:                  # BN-free float AE-256S (configs/train/ae_256s_float_nobn.yaml)
+  0: runs/20261203-051824_ae_256s_float_nobn_s0_03fc
+finetune_epochs: 100
+finetune_epoch_fraction: 1.0   # every training vector, shuffled, every epoch
+finetune:
+  optimizer: adam
+  schedule: constant
+  lr: 1.0e-3
+  lr_end: 1.0e-3
+  batch_size: 512
+  checkpoint: last           # last epoch; the validation loss is reported, not used for selection
+name: ae_256s_qat

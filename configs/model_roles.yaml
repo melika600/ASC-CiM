@@ -1,0 +1,6 @@
+# Role of each model in configs/models.yaml. Every model has exactly one role.
+# reference_only: accuracy/tile-count reference, not a chip candidate (one-line reason each).
+reference_only:
+  ds_cnn: "needs inter-layer buffering"
+  ae_640: "MLPerf Tiny reference"
+candidates: [kws_fc, kws_tc, ae_512, ae_256, ae_256s]

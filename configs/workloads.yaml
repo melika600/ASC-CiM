@@ -1,0 +1,37 @@
+# Host-side steps per model (outside the chip) and the number of chip passes per
+# inference. The chip model itself (layers, tile counts) is in configs/models.yaml.
+#
+# host_ops are applied in order around the chip chain:
+#   flatten  [frames, coefficients] -> frames*coefficients inputs (one pass)
+#   window   overlapping windows of `window_frames` frames, `stride_frames` apart; each
+#            window (window_frames*coefficients inputs, index = frame*coefficients + j)
+#            is one pass through the same chip chain
+#   average  mean of the chip outputs over the `windows` passes (after the output
+#            conversion of the final layer: each window's output is quantized, then averaged)
+# passes_per_inference: chip passes per decision (the cost model uses it for energy and latency).
+workloads:
+  kws_fc:
+    passes_per_inference: 1
+    host_ops:
+      - {op: flatten, frames: 49, coefficients: 10}
+  kws_tc:
+    passes_per_inference: 20
+    host_ops:
+      - {op: window, frames: 49, coefficients: 10, window_frames: 10, stride_frames: 2}
+      - {op: average, windows: 20}
+  ae_640:                  # one pass per 640-value vector; a clip score averages 196 vectors (host)
+    passes_per_inference: 1
+    host_ops:
+      - {op: flatten, frames: 5, coefficients: 128}
+  ae_512:                  # 4 frames per vector: 197 vectors per clip
+    passes_per_inference: 1
+    host_ops:
+      - {op: flatten, frames: 4, coefficients: 128}
+  ae_256:                  # 2 frames per vector: 199 vectors per clip
+    passes_per_inference: 1
+    host_ops:
+      - {op: flatten, frames: 2, coefficients: 128}
+  ae_256s:
+    passes_per_inference: 1
+    host_ops:
+      - {op: flatten, frames: 2, coefficients: 128}

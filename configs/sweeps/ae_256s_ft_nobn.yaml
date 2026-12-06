@@ -1,0 +1,21 @@
+# Fine-tune from the BN-free AE-256S float checkpoint: default point, 10 full epochs,
+# 1e-4 cosine; compared with the BN-folded start (ae_256s_ft_full_epochs.yaml).
+workload: ad                 # autoencoder: metric = AUC (mean over machine IDs), fine-tune loss = MSE
+model: ae_256s
+schemes: [A, B]
+mode: one_at_a_time          # vary one effect, others at hardware.yaml defaults
+effects:
+  b_out: [8]                 # the default point only
+seeds: [0]
+float_runs:                  # BN-free float AE-256S (configs/train/ae_256s_float_nobn.yaml)
+  0: runs/20261203-051824_ae_256s_float_nobn_s0_03fc
+finetune_epochs: 10
+finetune_epoch_fraction: 1.0   # 1.0 = every training vector, shuffled, every epoch
+finetune:
+  optimizer: adam
+  schedule: cosine           # cosine decay over all fine-tune steps, from lr to lr_end
+  lr: 1.0e-4
+  lr_end: 1.0e-6
+  batch_size: 512            # the float recipe's batch size (configs/train/ae_256s_float.yaml)
+  checkpoint: last           # last epoch; the validation loss is reported, not used for selection
+name: ae_256s_ft_nobn

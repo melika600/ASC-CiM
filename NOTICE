@@ -1,0 +1,24 @@
+ASC-CiM modeling and mapping framework
+
+Third-party material included in this repository
+------------------------------------------------
+
+tests/fixtures/kws_tf_mfcc.npz
+  Contains 20 audio clips (16-bit PCM waveforms and their clip IDs) from the
+  Speech Commands dataset, v0.02 test set:
+    P. Warden, "Speech Commands: A Dataset for Limited-Vocabulary Speech
+    Recognition", arXiv:1804.03209, 2018.
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+  The fixture also stores MFCC features computed from these clips; the clips
+  are used unmodified.
+
+tests/fixtures/ad_librosa_logmel.npz
+  Synthetic signals only (no ToyADMOS audio).
+
+data/circuit/enob_vs_tacc_65nm.csv
+  Values digitized by eye from Fig. 2b of EAS-CiM 2.0 (Morsali et al.,
+  ISCAS 2025).
+
+The datasets used for training and evaluation (Speech Commands v0.02, ToyADMOS /
+DCASE 2020 Task 2) are not distributed with this repository.

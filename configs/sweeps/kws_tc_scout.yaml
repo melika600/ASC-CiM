@@ -1,0 +1,19 @@
+# Scout sweep: validate the setup before the full grid (docs/spec.md §5 rule 1)
+model: kws_tc
+schemes: [A, B]
+mode: one_at_a_time          # vary one effect, others at hardware.yaml defaults
+effects:
+  b_out: [2, 4, 8]
+  sigma: [0.0, 0.10]
+seeds: [0]
+float_runs:                  # float folded checkpoints, one per seed (path + SHA-256 verified; no float training here)
+  0: runs/20261123-052037_kws_tc_float_s0_3e4e
+finetune_epochs: 2           # hardware-aware fine-tune per sweep point
+finetune:
+  optimizer: adam
+  schedule: cosine           # cosine decay over all fine-tune steps, from lr to lr_end
+  lr: 1.0e-4
+  lr_end: 1.0e-6
+  batch_size: 100
+  checkpoint: last           # last epoch; validation is reported, not used for selection
+name: kws_tc_scout

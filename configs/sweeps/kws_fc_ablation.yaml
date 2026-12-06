@@ -1,0 +1,29 @@
+# Ablation of the scaling rules, seed 0: the clip rule and the weight scale at the three hard points.
+#   (ema_percentile, max)  the first sweep rules
+#   (ema_mse, max)         isolates the clip rule
+#   (ema_mse, mse)         the defaults (isolates the weight scale against the row above)
+model: kws_fc
+schemes: [A, B]
+mode: points                 # explicit points; effects and options not named are at the hardware.yaml defaults
+points:
+  - {b_out: 2, clip_mode: ema_percentile, weight_range: max}
+  - {b_out: 2, clip_mode: ema_mse, weight_range: max}
+  - {b_out: 2, clip_mode: ema_mse, weight_range: mse}
+  - {b_w: 1, clip_mode: ema_percentile, weight_range: max}
+  - {b_w: 1, clip_mode: ema_mse, weight_range: max}
+  - {b_w: 1, clip_mode: ema_mse, weight_range: mse}
+  - {sigma: 0.20, clip_mode: ema_percentile, weight_range: max}
+  - {sigma: 0.20, clip_mode: ema_mse, weight_range: max}
+  - {sigma: 0.20, clip_mode: ema_mse, weight_range: mse}
+seeds: [0]
+float_runs:                  # float folded checkpoints, one per seed (path + SHA-256 verified; no float training here)
+  0: runs/20261116-205932_kws_fc_float_s0_cc65
+finetune_epochs: 10
+finetune:
+  optimizer: adam
+  schedule: cosine           # cosine decay over all fine-tune steps, from lr to lr_end
+  lr: 1.0e-4
+  lr_end: 1.0e-6
+  batch_size: 100
+  checkpoint: last           # last epoch; validation is reported, not used for selection
+name: kws_fc_ablation

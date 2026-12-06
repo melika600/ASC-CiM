@@ -1,0 +1,16 @@
+# KWS-FC float baseline. The ONLY place that sets float-training epochs.
+# Optimizer settings follow MLPerf Tiny keyword_spotting/kws_util.py.
+name: kws_fc_float
+model: kws_fc              # configs/models.yaml: 490 -> 128 -> 128 -> 12, ReLU on hidden layers, linear output
+batchnorm: true            # BatchNorm on the hidden layers during float training; folded afterwards
+kws_config: configs/kws.yaml
+optimizer: adam            # kws_util.py / train.py
+batch_size: 100            # kws_util.py --batch_size
+epochs: 36                 # kws_util.py --epochs
+lr_schedule:               # kws_util.py step_function: [first epoch, learning rate]
+  - [0, 5.0e-4]
+  - [12, 1.0e-4]
+  - [24, 2.0e-5]
+weight_decay: 0.0
+checkpoint: best_val       # keep the epoch with the best validation accuracy (earliest on ties)
+device: cuda               # falls back to cpu if CUDA is not available

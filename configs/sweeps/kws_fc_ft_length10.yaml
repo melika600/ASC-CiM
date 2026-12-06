@@ -1,0 +1,23 @@
+# Fine-tune length study, 10 epochs: the hard points, test and validation on 5 chips after every
+# epoch. With the cosine schedule, epoch k of a longer run is not a k-epoch fine-tune, so each length
+# is its own sweep file (kws_fc_ft_length10.yaml, kws_fc_ft_length20.yaml).
+model: kws_fc
+schemes: [A, B]
+mode: points                 # explicit points; effects not named are at the hardware.yaml defaults
+points:
+  - {b_w: 1}
+  - {sigma: 0.20}
+  - {b_out: 2}
+seeds: [0]
+float_runs:                  # float folded checkpoints, one per seed (path + SHA-256 verified; no float training here)
+  0: runs/20261116-205932_kws_fc_float_s0_cc65
+finetune_epochs: 10
+eval_every_epoch: true
+finetune:
+  optimizer: adam
+  schedule: cosine           # cosine decay over all fine-tune steps, from lr to lr_end
+  lr: 1.0e-4
+  lr_end: 1.0e-6
+  batch_size: 100
+  checkpoint: last           # last epoch; validation is reported, not used for selection
+name: kws_fc_ft_length10

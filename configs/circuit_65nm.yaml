@@ -1,0 +1,121 @@
+# Circuit and device parameters of the cost model. Published 65 nm data only.
+#
+# Every value carries its provenance:
+#   published  paper + figure (fields: source, figure)
+#   measured   lab data (field: source)
+#   assumed    placeholder with no source (field: note); results that depend on it are
+#              reported as relative numbers or flagged, and it is swept by `sensitivity_factors`
+# The loader (ascim.cost.circuit) rejects an entry without provenance. Assumed values never
+# feed pass/fail checks. configs/circuit_65nm.csv (the Cadence export template) is separate
+# and still TODO; configs/hardware.yaml `circuit.*` stays TODO for the column-current check.
+
+enob_table:
+  path: data/circuit/enob_vs_tacc_65nm.csv
+  provenance: published
+  source: "EAS-CiM 2.0 (Morsali et al., ISCAS 2025), values read by eye (approximate)"
+  figure: "Fig. 2b"
+  t_acc_range_ms: [0.2, 2.5]     # never extrapolated: outside this range T_acc is "out of range"
+
+conductance:                     # G_min / G_max: read from configs/hardware.yaml, not copied here
+  g_min_from: device.g_hrs_uS    # 13.8 uS
+  g_max_from: device.g_lrs_uS    # 160 uS
+  provenance: published
+  source: "M. Liehr, K. Beckmann, N. Cady, IEEE MDTS 2022"
+  figure: "Fig. 3 (LRS/HRS vs. compliance current, at Icomp = 260 uA)"
+  note: "HfOx RRAM, LRS ~160 uS, HRS ~72.5 kOhm (13.8 uS), on/off 11.6; digitized from the figure (approximate)"
+
+parameters:
+  v_read:
+    value: 0.2
+    unit: V
+    provenance: assumed
+    note: "example read voltage (docs/overview.md §4)"
+  p_readout:                     # one readout (neuron modulator) per output column
+    value: 0.030                 # ~30 nW per modulator
+    unit: uW
+    at_fc_hz: 5952.38            # oscillation period 168 us (x = 0.4), ~6 kHz
+    conditions: "VDD 0.5 V, Iref 5 nA, oscillation period 168 us (x = 0.4)"
+    provenance: published        # the value at that frequency
+    source: "Morsali et al., Micromachines 17, 1269 (2026)"
+    figure: "Table 6 and the energy table"
+    scaling: linear_fc           # P(fc) = value * fc / at_fc_hz
+    scaling_provenance: assumed  # scaling from ~6 kHz to 10/50/100 kHz is NOT published
+  p_encoder:                     # one input encoder per first-layer input (same modulator)
+    value: 0.030
+    unit: uW
+    at_fc_hz: 5952.38
+    conditions: "VDD 0.5 V, Iref 5 nA, oscillation period 168 us (x = 0.4)"
+    provenance: published
+    source: "Morsali et al., Micromachines 17, 1269 (2026)"
+    figure: "Table 6 and the energy table"
+    note: "the published per-modulator value, used for the input encoder too"
+    scaling: linear_fc
+    scaling_provenance: assumed
+  p_relu:                        # one Stream ReLU per hidden-layer output
+    value: 0.05
+    unit: uW
+    scaling: none
+    provenance: assumed
+    note: "placeholder"
+  e_rowdrive:                    # per driven row (rows used, all tiles) per fc cycle
+    value: 10.0
+    unit: fJ
+    provenance: assumed
+    note: "placeholder"
+  p_ref_mirror:                  # Scheme B: one reference mirror per tile
+    value: 0.5
+    unit: uW
+    scaling: none
+    provenance: assumed
+    note: "placeholder"
+  a_cell:                        # one 1T1R cell (physical array, spares and reference included)
+    value: 0.25
+    unit: um2
+    provenance: assumed
+    note: "placeholder"
+  a_readout:                     # per tile column
+    value: 200.0
+    unit: um2
+    provenance: assumed
+    note: "placeholder"
+  a_encoder:                     # per tile row
+    value: 50.0
+    unit: um2
+    provenance: assumed
+    note: "placeholder"
+  a_ref_mirror:                  # Scheme B: per tile
+    value: 50.0
+    unit: um2
+    provenance: assumed
+    note: "placeholder"
+
+  i_in_max_modulator:            # readout modulator input current ceiling
+    value: 0.5
+    unit: uA
+    provenance: published
+    source: "Morsali et al., Micromachines 17, 1269 (2026)"
+    figure: "Sec. 4"
+  iref_published:                # modulator reference current at the published operating point
+    value: 5.0
+    unit: nA
+    provenance: published
+    source: "Morsali et al., Micromachines 17, 1269 (2026)"
+    figure: "Table 6"
+
+divider_check:                   # report only, no pass/fail: K = I_col,max / (input_fraction * Iref)
+  iref:                          # Iref values of the check
+    - {parameter: iref_published}
+    - value: 0.5
+      unit: uA
+      provenance: assumed
+      note: "what-if: Iref at the published 0.5 uA input ceiling (Sec. 4)"
+  input_fraction:
+    value: 0.65
+    provenance: published
+    source: "Morsali et al., Micromachines 17, 1269 (2026)"
+    figure: "Sec. 6, Table 8"
+    note: "K is chosen so the full-scale bitline current reaches the modulator at 65 % of Iref"
+  k_limit: 1.0e4                 # report threshold ("divider-limited"), not a hardware value
+
+sensitivity_factors: [0.1, 1.0, 10.0]   # one assumed parameter (or assumed fc scaling) at a time
+reference_point: {model: kws_fc, scheme: A, fc_hz: 50000}   # energy normalization

@@ -1,0 +1,33 @@
+# ENOB vs accumulation time of the 65 nm AΣΔM, read by eye from EAS-CiM 2.0 (Morsali et al., ISCAS 2025) Fig. 2b (approximate).
+# Tracked in git on purpose: small, and derived from a published figure (not a dataset; data/raw and data/cache stay ignored).
+fc_hz,tacc_ms,enob,source
+10000,0.2,5.6,digitized_approx
+10000,0.3,6.1,digitized_approx
+10000,0.4,6.4,digitized_approx
+10000,0.5,6.6,digitized_approx
+10000,0.6,6.7,digitized_approx
+10000,0.8,6.85,digitized_approx
+10000,1.0,7.05,digitized_approx
+10000,1.5,7.35,digitized_approx
+10000,2.0,7.6,digitized_approx
+10000,2.5,7.85,digitized_approx
+50000,0.2,7.4,digitized_approx
+50000,0.3,7.85,digitized_approx
+50000,0.4,8.0,digitized_approx
+50000,0.5,8.2,digitized_approx
+50000,0.6,8.3,digitized_approx
+50000,0.8,8.6,digitized_approx
+50000,1.0,8.75,digitized_approx
+50000,1.5,9.1,digitized_approx
+50000,2.0,9.35,digitized_approx
+50000,2.5,9.95,digitized_approx
+100000,0.2,8.3,digitized_approx
+100000,0.3,8.75,digitized_approx
+100000,0.4,9.0,digitized_approx
+100000,0.5,9.25,digitized_approx
+100000,0.6,9.35,digitized_approx
+100000,0.8,9.55,digitized_approx
+100000,1.0,9.85,digitized_approx
+100000,1.5,10.45,digitized_approx
+100000,2.0,10.45,digitized_approx
+100000,2.5,11.1,digitized_approx

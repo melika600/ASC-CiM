@@ -1,0 +1,2078 @@
+{
+  "models": {
+    "kws_fc": {
+      "routing_json": "runs/20261205-180941_map_kws_fc_96c9/routing.json",
+      "tiles": {
+        "A": {
+          "model": "kws_fc",
+          "scheme": "A",
+          "tile_rows": 128,
+          "tile_cols": 128,
+          "spare_rows": 8,
+          "spare_cols": 8,
+          "layers": [
+            {
+              "name": "L1",
+              "n_in": 490,
+              "n_out": 128,
+              "r": 8,
+              "c": 1,
+              "n_tiles": 8,
+              "tiles": [
+                {
+                  "index": 0,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 1,
+                  "row_block": 1,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 2,
+                  "row_block": 2,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 3,
+                  "row_block": 3,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 4,
+                  "row_block": 4,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 5,
+                  "row_block": 5,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 6,
+                  "row_block": 6,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 7,
+                  "row_block": 7,
+                  "col_block": 0,
+                  "rows_used": 84,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 0.65625
+                }
+              ],
+              "label": "L1  490\u00d7128 \u2192 8\u00d71 tiles"
+            },
+            {
+              "name": "L2",
+              "n_in": 128,
+              "n_out": 128,
+              "r": 2,
+              "c": 1,
+              "n_tiles": 2,
+              "tiles": [
+                {
+                  "index": 8,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 9,
+                  "row_block": 1,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                }
+              ],
+              "label": "L2  128\u00d7128 \u2192 2\u00d71 tiles"
+            },
+            {
+              "name": "L3",
+              "n_in": 128,
+              "n_out": 12,
+              "r": 2,
+              "c": 1,
+              "n_tiles": 2,
+              "tiles": [
+                {
+                  "index": 10,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 12,
+                  "ref_cols": 0,
+                  "fill": 0.09375
+                },
+                {
+                  "index": 11,
+                  "row_block": 1,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 12,
+                  "ref_cols": 0,
+                  "fill": 0.09375
+                }
+              ],
+              "label": "L3  128\u00d712 \u2192 2\u00d71 tiles"
+            }
+          ],
+          "totals": {
+            "tiles": 12,
+            "encoders": 490,
+            "readouts": 268,
+            "rows_driven": 1492,
+            "reference_columns": 0,
+            "fits": {
+              "32": true,
+              "24": true,
+              "16": true
+            }
+          }
+        },
+        "B": {
+          "model": "kws_fc",
+          "scheme": "B",
+          "tile_rows": 128,
+          "tile_cols": 128,
+          "spare_rows": 8,
+          "spare_cols": 8,
+          "layers": [
+            {
+              "name": "L1",
+              "n_in": 490,
+              "n_out": 128,
+              "r": 4,
+              "c": 1,
+              "n_tiles": 4,
+              "tiles": [
+                {
+                  "index": 0,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 1.0
+                },
+                {
+                  "index": 1,
+                  "row_block": 1,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 1.0
+                },
+                {
+                  "index": 2,
+                  "row_block": 2,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 1.0
+                },
+                {
+                  "index": 3,
+                  "row_block": 3,
+                  "col_block": 0,
+                  "rows_used": 106,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 0.828125
+                }
+              ],
+              "label": "L1  490\u00d7128 \u2192 4\u00d71 tiles"
+            },
+            {
+              "name": "L2",
+              "n_in": 128,
+              "n_out": 128,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 4,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 1.0
+                }
+              ],
+              "label": "L2  128\u00d7128 \u2192 1\u00d71 tile"
+            },
+            {
+              "name": "L3",
+              "n_in": 128,
+              "n_out": 12,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 5,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 12,
+                  "ref_cols": 1,
+                  "fill": 0.09375
+                }
+              ],
+              "label": "L3  128\u00d712 \u2192 1\u00d71 tile"
+            }
+          ],
+          "totals": {
+            "tiles": 6,
+            "encoders": 490,
+            "readouts": 268,
+            "rows_driven": 746,
+            "reference_columns": 6,
+            "fits": {
+              "32": true,
+              "24": true,
+              "16": true
+            }
+          }
+        }
+      },
+      "routing": {
+        "A": {
+          "model": "kws_fc",
+          "scheme": "A",
+          "layer": "L1",
+          "n_in": 490,
+          "n_out": 128,
+          "r": 8,
+          "c": 1,
+          "from": "host",
+          "to": "L2",
+          "activation": "relu \u2192 M7 (stream ReLU)",
+          "input_drive": "each input stream drives 2 rows: W+ (true stream) and W- (inverted stream), layout interleaved; subtraction by KCL on the column",
+          "reference": null,
+          "sources": [
+            {
+              "row_block": 0,
+              "inputs": [
+                0,
+                64
+              ],
+              "tiles": [
+                0
+              ],
+              "degree": 1
+            },
+            {
+              "row_block": 1,
+              "inputs": [
+                64,
+                128
+              ],
+              "tiles": [
+                1
+              ],
+              "degree": 1
+            },
+            {
+              "row_block": 2,
+              "inputs": [
+                128,
+                192
+              ],
+              "tiles": [
+                2
+              ],
+              "degree": 1
+            },
+            {
+              "row_block": 3,
+              "inputs": [
+                192,
+                256
+              ],
+              "tiles": [
+                3
+              ],
+              "degree": 1
+            },
+            {
+              "row_block": 4,
+              "inputs": [
+                256,
+                320
+              ],
+              "tiles": [
+                4
+              ],
+              "degree": 1
+            },
+            {
+              "row_block": 5,
+              "inputs": [
+                320,
+                384
+              ],
+              "tiles": [
+                5
+              ],
+              "degree": 1
+            },
+            {
+              "row_block": 6,
+              "inputs": [
+                384,
+                448
+              ],
+              "tiles": [
+                6
+              ],
+              "degree": 1
+            },
+            {
+              "row_block": 7,
+              "inputs": [
+                448,
+                490
+              ],
+              "tiles": [
+                7
+              ],
+              "degree": 1
+            }
+          ],
+          "tiles": [
+            {
+              "index": 0,
+              "layer": "L1",
+              "row_block": 0,
+              "col_block": 0,
+              "inputs": [
+                0,
+                64
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            },
+            {
+              "index": 1,
+              "layer": "L1",
+              "row_block": 1,
+              "col_block": 0,
+              "inputs": [
+                64,
+                128
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            },
+            {
+              "index": 2,
+              "layer": "L1",
+              "row_block": 2,
+              "col_block": 0,
+              "inputs": [
+                128,
+                192
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            },
+            {
+              "index": 3,
+              "layer": "L1",
+              "row_block": 3,
+              "col_block": 0,
+              "inputs": [
+                192,
+                256
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            },
+            {
+              "index": 4,
+              "layer": "L1",
+              "row_block": 4,
+              "col_block": 0,
+              "inputs": [
+                256,
+                320
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            },
+            {
+              "index": 5,
+              "layer": "L1",
+              "row_block": 5,
+              "col_block": 0,
+              "inputs": [
+                320,
+                384
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            },
+            {
+              "index": 6,
+              "layer": "L1",
+              "row_block": 6,
+              "col_block": 0,
+              "inputs": [
+                384,
+                448
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            },
+            {
+              "index": 7,
+              "layer": "L1",
+              "row_block": 7,
+              "col_block": 0,
+              "inputs": [
+                448,
+                490
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 84,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            }
+          ],
+          "combiners": [
+            {
+              "col_block": 0,
+              "outputs": [
+                0,
+                128
+              ],
+              "tiles": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "partial_sums": 8,
+              "kind": "M8/KCL",
+              "readouts": 128
+            }
+          ],
+          "edges": [
+            [
+              "source",
+              0,
+              "tile",
+              0
+            ],
+            [
+              "source",
+              1,
+              "tile",
+              1
+            ],
+            [
+              "source",
+              2,
+              "tile",
+              2
+            ],
+            [
+              "source",
+              3,
+              "tile",
+              3
+            ],
+            [
+              "source",
+              4,
+              "tile",
+              4
+            ],
+            [
+              "source",
+              5,
+              "tile",
+              5
+            ],
+            [
+              "source",
+              6,
+              "tile",
+              6
+            ],
+            [
+              "source",
+              7,
+              "tile",
+              7
+            ],
+            [
+              "tile",
+              0,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              1,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              2,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              3,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              4,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              5,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              6,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              7,
+              "combiner",
+              0
+            ]
+          ],
+          "totals": {
+            "tiles": 8,
+            "inputs": 490,
+            "readouts": 128,
+            "fan_out_edges": 8,
+            "partial_sums": 8
+          }
+        },
+        "B": {
+          "model": "kws_fc",
+          "scheme": "B",
+          "layer": "L1",
+          "n_in": 490,
+          "n_out": 128,
+          "r": 4,
+          "c": 1,
+          "from": "host",
+          "to": "L2",
+          "activation": "relu \u2192 M7 (stream ReLU)",
+          "input_drive": "each input stream drives 1 row",
+          "reference": "1 reference column per tile (c = 0.5); its output is subtracted from every column of the same tile",
+          "sources": [
+            {
+              "row_block": 0,
+              "inputs": [
+                0,
+                128
+              ],
+              "tiles": [
+                0
+              ],
+              "degree": 1
+            },
+            {
+              "row_block": 1,
+              "inputs": [
+                128,
+                256
+              ],
+              "tiles": [
+                1
+              ],
+              "degree": 1
+            },
+            {
+              "row_block": 2,
+              "inputs": [
+                256,
+                384
+              ],
+              "tiles": [
+                2
+              ],
+              "degree": 1
+            },
+            {
+              "row_block": 3,
+              "inputs": [
+                384,
+                490
+              ],
+              "tiles": [
+                3
+              ],
+              "degree": 1
+            }
+          ],
+          "tiles": [
+            {
+              "index": 0,
+              "layer": "L1",
+              "row_block": 0,
+              "col_block": 0,
+              "inputs": [
+                0,
+                128
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 1,
+              "active_cols": 129
+            },
+            {
+              "index": 1,
+              "layer": "L1",
+              "row_block": 1,
+              "col_block": 0,
+              "inputs": [
+                128,
+                256
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 1,
+              "active_cols": 129
+            },
+            {
+              "index": 2,
+              "layer": "L1",
+              "row_block": 2,
+              "col_block": 0,
+              "inputs": [
+                256,
+                384
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 1,
+              "active_cols": 129
+            },
+            {
+              "index": 3,
+              "layer": "L1",
+              "row_block": 3,
+              "col_block": 0,
+              "inputs": [
+                384,
+                490
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 106,
+              "cols_used": 128,
+              "ref_cols": 1,
+              "active_cols": 129
+            }
+          ],
+          "combiners": [
+            {
+              "col_block": 0,
+              "outputs": [
+                0,
+                128
+              ],
+              "tiles": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "partial_sums": 4,
+              "kind": "M8/KCL",
+              "readouts": 128
+            }
+          ],
+          "edges": [
+            [
+              "source",
+              0,
+              "tile",
+              0
+            ],
+            [
+              "source",
+              1,
+              "tile",
+              1
+            ],
+            [
+              "source",
+              2,
+              "tile",
+              2
+            ],
+            [
+              "source",
+              3,
+              "tile",
+              3
+            ],
+            [
+              "tile",
+              0,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              1,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              2,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              3,
+              "combiner",
+              0
+            ]
+          ],
+          "totals": {
+            "tiles": 4,
+            "inputs": 490,
+            "readouts": 128,
+            "fan_out_edges": 4,
+            "partial_sums": 4
+          }
+        }
+      }
+    },
+    "kws_tc": {
+      "routing_json": "runs/20261205-180945_map_kws_tc_4957/routing.json",
+      "tiles": {
+        "A": {
+          "model": "kws_tc",
+          "scheme": "A",
+          "tile_rows": 128,
+          "tile_cols": 128,
+          "spare_rows": 8,
+          "spare_cols": 8,
+          "layers": [
+            {
+              "name": "TC1",
+              "n_in": 100,
+              "n_out": 64,
+              "r": 2,
+              "c": 1,
+              "n_tiles": 2,
+              "tiles": [
+                {
+                  "index": 0,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 64,
+                  "ref_cols": 0,
+                  "fill": 0.5
+                },
+                {
+                  "index": 1,
+                  "row_block": 1,
+                  "col_block": 0,
+                  "rows_used": 72,
+                  "cols_used": 64,
+                  "ref_cols": 0,
+                  "fill": 0.28125
+                }
+              ],
+              "label": "TC1  100\u00d764 \u2192 2\u00d71 tiles"
+            },
+            {
+              "name": "PW1",
+              "n_in": 64,
+              "n_out": 64,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 2,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 64,
+                  "ref_cols": 0,
+                  "fill": 0.5
+                }
+              ],
+              "label": "PW1  64\u00d764 \u2192 1\u00d71 tile"
+            },
+            {
+              "name": "PW2",
+              "n_in": 64,
+              "n_out": 64,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 3,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 64,
+                  "ref_cols": 0,
+                  "fill": 0.5
+                }
+              ],
+              "label": "PW2  64\u00d764 \u2192 1\u00d71 tile"
+            },
+            {
+              "name": "FC",
+              "n_in": 64,
+              "n_out": 12,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 4,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 12,
+                  "ref_cols": 0,
+                  "fill": 0.09375
+                }
+              ],
+              "label": "FC  64\u00d712 \u2192 1\u00d71 tile"
+            }
+          ],
+          "totals": {
+            "tiles": 5,
+            "encoders": 100,
+            "readouts": 204,
+            "rows_driven": 584,
+            "reference_columns": 0,
+            "fits": {
+              "32": true,
+              "24": true,
+              "16": true
+            }
+          }
+        },
+        "B": {
+          "model": "kws_tc",
+          "scheme": "B",
+          "tile_rows": 128,
+          "tile_cols": 128,
+          "spare_rows": 8,
+          "spare_cols": 8,
+          "layers": [
+            {
+              "name": "TC1",
+              "n_in": 100,
+              "n_out": 64,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 0,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 100,
+                  "cols_used": 64,
+                  "ref_cols": 1,
+                  "fill": 0.390625
+                }
+              ],
+              "label": "TC1  100\u00d764 \u2192 1\u00d71 tile"
+            },
+            {
+              "name": "PW1",
+              "n_in": 64,
+              "n_out": 64,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 1,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 64,
+                  "cols_used": 64,
+                  "ref_cols": 1,
+                  "fill": 0.25
+                }
+              ],
+              "label": "PW1  64\u00d764 \u2192 1\u00d71 tile"
+            },
+            {
+              "name": "PW2",
+              "n_in": 64,
+              "n_out": 64,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 2,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 64,
+                  "cols_used": 64,
+                  "ref_cols": 1,
+                  "fill": 0.25
+                }
+              ],
+              "label": "PW2  64\u00d764 \u2192 1\u00d71 tile"
+            },
+            {
+              "name": "FC",
+              "n_in": 64,
+              "n_out": 12,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 3,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 64,
+                  "cols_used": 12,
+                  "ref_cols": 1,
+                  "fill": 0.046875
+                }
+              ],
+              "label": "FC  64\u00d712 \u2192 1\u00d71 tile"
+            }
+          ],
+          "totals": {
+            "tiles": 4,
+            "encoders": 100,
+            "readouts": 204,
+            "rows_driven": 292,
+            "reference_columns": 4,
+            "fits": {
+              "32": true,
+              "24": true,
+              "16": true
+            }
+          }
+        }
+      },
+      "routing": {
+        "A": {
+          "model": "kws_tc",
+          "scheme": "A",
+          "layer": "TC1",
+          "n_in": 100,
+          "n_out": 64,
+          "r": 2,
+          "c": 1,
+          "from": "host",
+          "to": "PW1",
+          "activation": "relu \u2192 M7 (stream ReLU)",
+          "input_drive": "each input stream drives 2 rows: W+ (true stream) and W- (inverted stream), layout interleaved; subtraction by KCL on the column",
+          "reference": null,
+          "sources": [
+            {
+              "row_block": 0,
+              "inputs": [
+                0,
+                64
+              ],
+              "tiles": [
+                0
+              ],
+              "degree": 1
+            },
+            {
+              "row_block": 1,
+              "inputs": [
+                64,
+                100
+              ],
+              "tiles": [
+                1
+              ],
+              "degree": 1
+            }
+          ],
+          "tiles": [
+            {
+              "index": 0,
+              "layer": "TC1",
+              "row_block": 0,
+              "col_block": 0,
+              "inputs": [
+                0,
+                64
+              ],
+              "outputs": [
+                0,
+                64
+              ],
+              "rows_used": 128,
+              "cols_used": 64,
+              "ref_cols": 0,
+              "active_cols": 64
+            },
+            {
+              "index": 1,
+              "layer": "TC1",
+              "row_block": 1,
+              "col_block": 0,
+              "inputs": [
+                64,
+                100
+              ],
+              "outputs": [
+                0,
+                64
+              ],
+              "rows_used": 72,
+              "cols_used": 64,
+              "ref_cols": 0,
+              "active_cols": 64
+            }
+          ],
+          "combiners": [
+            {
+              "col_block": 0,
+              "outputs": [
+                0,
+                64
+              ],
+              "tiles": [
+                0,
+                1
+              ],
+              "partial_sums": 2,
+              "kind": "M8/KCL",
+              "readouts": 64
+            }
+          ],
+          "edges": [
+            [
+              "source",
+              0,
+              "tile",
+              0
+            ],
+            [
+              "source",
+              1,
+              "tile",
+              1
+            ],
+            [
+              "tile",
+              0,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              1,
+              "combiner",
+              0
+            ]
+          ],
+          "totals": {
+            "tiles": 2,
+            "inputs": 100,
+            "readouts": 64,
+            "fan_out_edges": 2,
+            "partial_sums": 2
+          }
+        },
+        "B": {
+          "model": "kws_tc",
+          "scheme": "B",
+          "layer": "TC1",
+          "n_in": 100,
+          "n_out": 64,
+          "r": 1,
+          "c": 1,
+          "from": "host",
+          "to": "PW1",
+          "activation": "relu \u2192 M7 (stream ReLU)",
+          "input_drive": "each input stream drives 1 row",
+          "reference": "1 reference column per tile (c = 0.5); its output is subtracted from every column of the same tile",
+          "sources": [
+            {
+              "row_block": 0,
+              "inputs": [
+                0,
+                100
+              ],
+              "tiles": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "tiles": [
+            {
+              "index": 0,
+              "layer": "TC1",
+              "row_block": 0,
+              "col_block": 0,
+              "inputs": [
+                0,
+                100
+              ],
+              "outputs": [
+                0,
+                64
+              ],
+              "rows_used": 100,
+              "cols_used": 64,
+              "ref_cols": 1,
+              "active_cols": 65
+            }
+          ],
+          "combiners": [
+            {
+              "col_block": 0,
+              "outputs": [
+                0,
+                64
+              ],
+              "tiles": [
+                0
+              ],
+              "partial_sums": 1,
+              "kind": "direct",
+              "readouts": 64
+            }
+          ],
+          "edges": [
+            [
+              "source",
+              0,
+              "tile",
+              0
+            ],
+            [
+              "tile",
+              0,
+              "combiner",
+              0
+            ]
+          ],
+          "totals": {
+            "tiles": 1,
+            "inputs": 100,
+            "readouts": 64,
+            "fan_out_edges": 1,
+            "partial_sums": 1
+          }
+        }
+      }
+    },
+    "ae_256s": {
+      "routing_json": "runs/20261205-180947_map_ae_256s_e2ce/routing.json",
+      "tiles": {
+        "A": {
+          "model": "ae_256s",
+          "scheme": "A",
+          "tile_rows": 128,
+          "tile_cols": 128,
+          "spare_rows": 8,
+          "spare_cols": 8,
+          "layers": [
+            {
+              "name": "D1",
+              "n_in": 256,
+              "n_out": 128,
+              "r": 4,
+              "c": 1,
+              "n_tiles": 4,
+              "tiles": [
+                {
+                  "index": 0,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 1,
+                  "row_block": 1,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 2,
+                  "row_block": 2,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 3,
+                  "row_block": 3,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                }
+              ],
+              "label": "D1  256\u00d7128 \u2192 4\u00d71 tiles"
+            },
+            {
+              "name": "E2",
+              "n_in": 128,
+              "n_out": 128,
+              "r": 2,
+              "c": 1,
+              "n_tiles": 2,
+              "tiles": [
+                {
+                  "index": 4,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 5,
+                  "row_block": 1,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                }
+              ],
+              "label": "E2  128\u00d7128 \u2192 2\u00d71 tiles"
+            },
+            {
+              "name": "Bottleneck",
+              "n_in": 128,
+              "n_out": 8,
+              "r": 2,
+              "c": 1,
+              "n_tiles": 2,
+              "tiles": [
+                {
+                  "index": 6,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 8,
+                  "ref_cols": 0,
+                  "fill": 0.0625
+                },
+                {
+                  "index": 7,
+                  "row_block": 1,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 8,
+                  "ref_cols": 0,
+                  "fill": 0.0625
+                }
+              ],
+              "label": "Bottleneck  128\u00d78 \u2192 2\u00d71 tiles"
+            },
+            {
+              "name": "Dd1",
+              "n_in": 8,
+              "n_out": 128,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 8,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 16,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 0.125
+                }
+              ],
+              "label": "Dd1  8\u00d7128 \u2192 1\u00d71 tile"
+            },
+            {
+              "name": "Dd2",
+              "n_in": 128,
+              "n_out": 128,
+              "r": 2,
+              "c": 1,
+              "n_tiles": 2,
+              "tiles": [
+                {
+                  "index": 9,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 10,
+                  "row_block": 1,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                }
+              ],
+              "label": "Dd2  128\u00d7128 \u2192 2\u00d71 tiles"
+            },
+            {
+              "name": "Out",
+              "n_in": 128,
+              "n_out": 256,
+              "r": 2,
+              "c": 2,
+              "n_tiles": 4,
+              "tiles": [
+                {
+                  "index": 11,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 12,
+                  "row_block": 0,
+                  "col_block": 1,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 13,
+                  "row_block": 1,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                },
+                {
+                  "index": 14,
+                  "row_block": 1,
+                  "col_block": 1,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 0,
+                  "fill": 1.0
+                }
+              ],
+              "label": "Out  128\u00d7256 \u2192 2\u00d72 tiles"
+            }
+          ],
+          "totals": {
+            "tiles": 15,
+            "encoders": 256,
+            "readouts": 776,
+            "rows_driven": 1808,
+            "reference_columns": 0,
+            "fits": {
+              "32": true,
+              "24": true,
+              "16": true
+            }
+          }
+        },
+        "B": {
+          "model": "ae_256s",
+          "scheme": "B",
+          "tile_rows": 128,
+          "tile_cols": 128,
+          "spare_rows": 8,
+          "spare_cols": 8,
+          "layers": [
+            {
+              "name": "D1",
+              "n_in": 256,
+              "n_out": 128,
+              "r": 2,
+              "c": 1,
+              "n_tiles": 2,
+              "tiles": [
+                {
+                  "index": 0,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 1.0
+                },
+                {
+                  "index": 1,
+                  "row_block": 1,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 1.0
+                }
+              ],
+              "label": "D1  256\u00d7128 \u2192 2\u00d71 tiles"
+            },
+            {
+              "name": "E2",
+              "n_in": 128,
+              "n_out": 128,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 2,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 1.0
+                }
+              ],
+              "label": "E2  128\u00d7128 \u2192 1\u00d71 tile"
+            },
+            {
+              "name": "Bottleneck",
+              "n_in": 128,
+              "n_out": 8,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 3,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 8,
+                  "ref_cols": 1,
+                  "fill": 0.0625
+                }
+              ],
+              "label": "Bottleneck  128\u00d78 \u2192 1\u00d71 tile"
+            },
+            {
+              "name": "Dd1",
+              "n_in": 8,
+              "n_out": 128,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 4,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 8,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 0.0625
+                }
+              ],
+              "label": "Dd1  8\u00d7128 \u2192 1\u00d71 tile"
+            },
+            {
+              "name": "Dd2",
+              "n_in": 128,
+              "n_out": 128,
+              "r": 1,
+              "c": 1,
+              "n_tiles": 1,
+              "tiles": [
+                {
+                  "index": 5,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 1.0
+                }
+              ],
+              "label": "Dd2  128\u00d7128 \u2192 1\u00d71 tile"
+            },
+            {
+              "name": "Out",
+              "n_in": 128,
+              "n_out": 256,
+              "r": 1,
+              "c": 2,
+              "n_tiles": 2,
+              "tiles": [
+                {
+                  "index": 6,
+                  "row_block": 0,
+                  "col_block": 0,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 1.0
+                },
+                {
+                  "index": 7,
+                  "row_block": 0,
+                  "col_block": 1,
+                  "rows_used": 128,
+                  "cols_used": 128,
+                  "ref_cols": 1,
+                  "fill": 1.0
+                }
+              ],
+              "label": "Out  128\u00d7256 \u2192 1\u00d72 tiles"
+            }
+          ],
+          "totals": {
+            "tiles": 8,
+            "encoders": 256,
+            "readouts": 776,
+            "rows_driven": 904,
+            "reference_columns": 8,
+            "fits": {
+              "32": true,
+              "24": true,
+              "16": true
+            }
+          }
+        }
+      },
+      "routing": {
+        "A": {
+          "model": "ae_256s",
+          "scheme": "A",
+          "layer": "Out",
+          "n_in": 128,
+          "n_out": 256,
+          "r": 2,
+          "c": 2,
+          "from": "Dd2",
+          "to": "host",
+          "activation": "none \u2192 host",
+          "input_drive": "each input stream drives 2 rows: W+ (true stream) and W- (inverted stream), layout interleaved; subtraction by KCL on the column",
+          "reference": null,
+          "sources": [
+            {
+              "row_block": 0,
+              "inputs": [
+                0,
+                64
+              ],
+              "tiles": [
+                11,
+                12
+              ],
+              "degree": 2
+            },
+            {
+              "row_block": 1,
+              "inputs": [
+                64,
+                128
+              ],
+              "tiles": [
+                13,
+                14
+              ],
+              "degree": 2
+            }
+          ],
+          "tiles": [
+            {
+              "index": 11,
+              "layer": "Out",
+              "row_block": 0,
+              "col_block": 0,
+              "inputs": [
+                0,
+                64
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            },
+            {
+              "index": 12,
+              "layer": "Out",
+              "row_block": 0,
+              "col_block": 1,
+              "inputs": [
+                0,
+                64
+              ],
+              "outputs": [
+                128,
+                256
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            },
+            {
+              "index": 13,
+              "layer": "Out",
+              "row_block": 1,
+              "col_block": 0,
+              "inputs": [
+                64,
+                128
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            },
+            {
+              "index": 14,
+              "layer": "Out",
+              "row_block": 1,
+              "col_block": 1,
+              "inputs": [
+                64,
+                128
+              ],
+              "outputs": [
+                128,
+                256
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 0,
+              "active_cols": 128
+            }
+          ],
+          "combiners": [
+            {
+              "col_block": 0,
+              "outputs": [
+                0,
+                128
+              ],
+              "tiles": [
+                11,
+                13
+              ],
+              "partial_sums": 2,
+              "kind": "M8/KCL",
+              "readouts": 128
+            },
+            {
+              "col_block": 1,
+              "outputs": [
+                128,
+                256
+              ],
+              "tiles": [
+                12,
+                14
+              ],
+              "partial_sums": 2,
+              "kind": "M8/KCL",
+              "readouts": 128
+            }
+          ],
+          "edges": [
+            [
+              "source",
+              0,
+              "tile",
+              11
+            ],
+            [
+              "source",
+              0,
+              "tile",
+              12
+            ],
+            [
+              "source",
+              1,
+              "tile",
+              13
+            ],
+            [
+              "source",
+              1,
+              "tile",
+              14
+            ],
+            [
+              "tile",
+              11,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              13,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              12,
+              "combiner",
+              1
+            ],
+            [
+              "tile",
+              14,
+              "combiner",
+              1
+            ]
+          ],
+          "totals": {
+            "tiles": 4,
+            "inputs": 128,
+            "readouts": 256,
+            "fan_out_edges": 4,
+            "partial_sums": 4
+          }
+        },
+        "B": {
+          "model": "ae_256s",
+          "scheme": "B",
+          "layer": "Out",
+          "n_in": 128,
+          "n_out": 256,
+          "r": 1,
+          "c": 2,
+          "from": "Dd2",
+          "to": "host",
+          "activation": "none \u2192 host",
+          "input_drive": "each input stream drives 1 row",
+          "reference": "1 reference column per tile (c = 0.5); its output is subtracted from every column of the same tile",
+          "sources": [
+            {
+              "row_block": 0,
+              "inputs": [
+                0,
+                128
+              ],
+              "tiles": [
+                6,
+                7
+              ],
+              "degree": 2
+            }
+          ],
+          "tiles": [
+            {
+              "index": 6,
+              "layer": "Out",
+              "row_block": 0,
+              "col_block": 0,
+              "inputs": [
+                0,
+                128
+              ],
+              "outputs": [
+                0,
+                128
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 1,
+              "active_cols": 129
+            },
+            {
+              "index": 7,
+              "layer": "Out",
+              "row_block": 0,
+              "col_block": 1,
+              "inputs": [
+                0,
+                128
+              ],
+              "outputs": [
+                128,
+                256
+              ],
+              "rows_used": 128,
+              "cols_used": 128,
+              "ref_cols": 1,
+              "active_cols": 129
+            }
+          ],
+          "combiners": [
+            {
+              "col_block": 0,
+              "outputs": [
+                0,
+                128
+              ],
+              "tiles": [
+                6
+              ],
+              "partial_sums": 1,
+              "kind": "direct",
+              "readouts": 128
+            },
+            {
+              "col_block": 1,
+              "outputs": [
+                128,
+                256
+              ],
+              "tiles": [
+                7
+              ],
+              "partial_sums": 1,
+              "kind": "direct",
+              "readouts": 128
+            }
+          ],
+          "edges": [
+            [
+              "source",
+              0,
+              "tile",
+              6
+            ],
+            [
+              "source",
+              0,
+              "tile",
+              7
+            ],
+            [
+              "tile",
+              6,
+              "combiner",
+              0
+            ],
+            [
+              "tile",
+              7,
+              "combiner",
+              1
+            ]
+          ],
+          "totals": {
+            "tiles": 2,
+            "inputs": 128,
+            "readouts": 256,
+            "fan_out_edges": 2,
+            "partial_sums": 2
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    "reports/figures/map_kwsfc_tiles.png",
+    "reports/figures/map_kwsfc_tiles.pdf",
+    "reports/figures/map_kwsfc_routing.png",
+    "reports/figures/map_kwsfc_routing.pdf",
+    "reports/figures/map_kwstc_tiles.png",
+    "reports/figures/map_kwstc_tiles.pdf",
+    "reports/figures/map_kwstc_routing.png",
+    "reports/figures/map_kwstc_routing.pdf",
+    "reports/figures/map_ae256s_tiles.png",
+    "reports/figures/map_ae256s_tiles.pdf",
+    "reports/figures/map_ae256s_routing.png",
+    "reports/figures/map_ae256s_routing.pdf",
+    "reports/figures/map_summary.png",
+    "reports/figures/map_summary.pdf"
+  ],
+  "summary": {
+    "models": [
+      {
+        "model": "kws_fc",
+        "tile_size": 128,
+        "tiles": {
+          "A": 12,
+          "B": 6
+        }
+      },
+      {
+        "model": "kws_tc",
+        "tile_size": 128,
+        "tiles": {
+          "A": 5,
+          "B": 4
+        }
+      },
+      {
+        "model": "ae_640",
+        "tile_size": 128,
+        "tiles": {
+          "A": 35,
+          "B": 18
+        }
+      },
+      {
+        "model": "ae_256s",
+        "tile_size": 128,
+        "tiles": {
+          "A": 15,
+          "B": 8
+        }
+      }
+    ],
+    "budgets": [
+      16,
+      24,
+      32
+    ]
+  },
+  "summary_sources": [
+    "runs/20261205-180941_map_kws_fc_96c9/routing.json",
+    "runs/20261205-180945_map_kws_tc_4957/routing.json",
+    "runs/20261205-180947_map_ae_256s_e2ce/routing.json",
+    "runs/20261205-180949_map_ae_640_6eab/routing.json"
+  ]
+}

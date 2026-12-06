@@ -1,0 +1,5 @@
+# L3 circuit characterization input — FILL FROM CADENCE (65 nm AΣΔM). Do not invent values.
+# One row per (Fc, T_acc) point. Units: Fc in Hz, T_acc in s, energy in J per column per accumulation, area in um^2 per column.
+# enob = effective bits achieved over T_acc at this Fc.
+fc_hz,t_acc_s,enob,energy_per_column_j,neuron_area_um2,notes
+TODO,TODO,TODO,TODO,TODO,"export from Cadence sweep"

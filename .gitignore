@@ -1,0 +1,27 @@
+data/raw/
+data/cache/
+# runs/: track only small provenance files (docs/spec.md §5 rule 2)
+runs/**
+!runs/**/
+!runs/**/config.yaml
+!runs/**/metrics.json
+!runs/**/seed
+!runs/**/git_commit
+!runs/**/git_dirty
+!runs/**/env.json
+!runs/**/summary*.csv
+!runs/**/summary*.md
+!runs/**/findings.md
+!runs/**/INVALID.txt
+!runs/**/routing.json
+!runs/**/routing.md
+!runs/**/feature_stats.json
+# dummy runs (scripts/dummy_run.py) are never committed
+runs/*_dummy*/
+*.pt
+*.npz
+!tests/fixtures/*.npz
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store

@@ -1,0 +1,22 @@
+# AE-640 float baseline. The ONLY place that sets float-training epochs for AD.
+# Settings follow MLPerf Tiny anomaly_detection: baseline.yaml (fit.*), keras_model.py, 00_train.py.
+name: ae_640_float
+model: ae_640              # configs/models.yaml: 640 -> 128 x4 -> 8 -> 128 x4 -> 640, linear output
+batchnorm: true            # keras_model.py: BatchNormalization after every hidden Dense (also the
+                           # 8-unit bottleneck); folded afterwards
+ad_config: configs/ad.yaml
+optimizer: adam            # baseline.yaml fit.compile.optimizer (Keras defaults below)
+learning_rate: 1.0e-3      # Keras Adam default
+adam_epsilon: 1.0e-7       # Keras Adam default (torch default is 1e-8)
+loss: mean_squared_error   # baseline.yaml fit.compile.loss
+batch_size: 512            # baseline.yaml fit.batch_size
+epochs: 100                # baseline.yaml fit.epochs
+shuffle: true              # baseline.yaml fit.shuffle (training vectors reshuffled every epoch)
+weight_init: glorot_uniform   # Keras Dense default; biases start at zero
+bn_momentum: 0.99          # Keras BatchNormalization default: moving = 0.99 * moving + 0.01 * batch
+bn_epsilon: 1.0e-3         # Keras BatchNormalization default
+checkpoint: last_epoch     # 00_train.py saves the model after the last epoch (no selection)
+max_fpr: 0.1               # baseline.yaml max_fpr: partial AUC over FPR in [0, 0.1]
+device: cuda               # falls back to cpu if CUDA is not available
+data_device: model         # model: features on the training device (0.7 GB) | cpu: features stay
+                           # in host memory and each batch is pinned and moved to the device

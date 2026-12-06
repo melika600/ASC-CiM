@@ -1,0 +1,7 @@
+# MD5 of the two ToyCar archives as listed on their Zenodo record pages (records 3678171 and
+# 3727685). Checked on the Zenodo pages by the project lead on 2026-12-03 (Zenodo refuses this
+# machine, so the script cannot fetch them). scripts/download_ad.py compares each archive with
+# these values, stops on a mismatch and records the result in ad_download_manifest.json.
+zenodo_md5:
+  dev_data_ToyCar.zip: 4dec75ca8d9f666aa9e4c1894a740501
+  eval_data_train_ToyCar.zip: a5d4ccd498af70b04dd74b644b820006

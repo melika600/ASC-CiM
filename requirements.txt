@@ -1,0 +1,14 @@
+torch==2.10.0
+torchaudio==2.10.0
+numpy
+scipy
+scikit-learn
+librosa
+soundfile
+pyyaml
+pandas
+matplotlib
+onnx
+onnxruntime
+tqdm
+pytest

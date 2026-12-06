@@ -1,0 +1,24 @@
+# Reduced AE-256S report set: default, sigma 2/5/10 %, b_w 2; both schemes, 2 seeds; BN-folded
+# float checkpoints (the start with the smallest drop below its own float), 10 full fine-tune epochs.
+workload: ad                 # autoencoder: metric = AUC (mean over machine IDs), fine-tune loss = MSE
+model: ae_256s
+schemes: [A, B]
+mode: one_at_a_time          # vary one effect, others at hardware.yaml defaults
+effects:
+  sigma: [0.0, 0.02, 0.05, 0.10]
+  b_w: [2, 3]                # b_w 3 is the default point
+seeds: [0, 1]
+float_runs:                  # float folded checkpoints, one per seed (path + SHA-256 verified; no float training here)
+  0: runs/20261203-022856_ae_256s_float_s0_2c88
+  1: runs/20261203-024955_ae_256s_float_s1_c895
+  2: runs/20261203-031015_ae_256s_float_s2_9358
+finetune_epochs: 10
+finetune_epoch_fraction: 1.0   # 1.0 = every training vector, shuffled, every epoch
+finetune:
+  optimizer: adam
+  schedule: cosine           # cosine decay over all fine-tune steps, from lr to lr_end
+  lr: 1.0e-4
+  lr_end: 1.0e-6
+  batch_size: 512            # the float recipe's batch size (configs/train/ae_256s_float.yaml)
+  checkpoint: last           # last epoch; the validation loss is reported, not used for selection
+name: ae_256s_reduced

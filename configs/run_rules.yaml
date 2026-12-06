@@ -1,0 +1,13 @@
+# Rules applied to every run (docs/spec.md §5 rule 4). A run that trips one is flagged SUSPECT in the
+# summary; nothing is stopped or marked _INVALID automatically.
+suspect:
+  metric_drop_min: 0.01              # (a) metric drops by more than max(this, factor x seed std) when
+  metric_drop_seed_std_factor: 2.0   #     b_out or b_in increases (0.01 = 1 pp accuracy / 0.01 AUC)
+  min_output_std_over_clip: 1.0e-3   # (b) a layer's output std below this fraction of its clip
+  max_fraction_at_clip: 0.5          # (c) more than this fraction of a layer's values at the clip limits
+  max_clip_ratio: 3.0                # (d) runaway clip: a layer's clip after fine-tuning / calibrated start clip
+# Anomaly-detection (autoencoder) runs only; recorded in the config of AD sweep points.
+suspect_ad:
+  flat_loss_tolerance: 0.01          # (e) collapse to a constant output: on normalized inputs (unit variance)
+  flat_loss_min_epochs: 5            #     the training loss stays within this of 1.0 (the input variance) for
+                                     #     at least this many consecutive epochs

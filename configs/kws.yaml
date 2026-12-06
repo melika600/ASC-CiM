@@ -1,0 +1,98 @@
+# KWS data pipeline: Google Speech Commands v0.02 -> 49x10 MFCC.
+# Reference = MLPerf Tiny, benchmark/training/keyword_spotting (get_dataset.py, kws_util.py,
+# keras_model.py) and the TFDS "speech_commands" builder it loads the data through.
+# Every value below cites where it comes from. Data lives outside the repo, under $ASCIM_DATA.
+
+dataset:
+  root_env: ASCIM_DATA
+  train_dir: speech_commands_v0.02            # main archive: train + validation
+  test_dir: speech_commands_test_set_v0.02    # separate balanced test archive (TFDS test split)
+  train_url: http://download.tensorflow.org/data/speech_commands_v0.02.tar.gz           # TFDS builder
+  test_url: http://download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz   # TFDS builder
+  # Label order = get_dataset.py word_labels: 10 words, then silence (10), unknown (11).
+  words: [down, go, left, "no", "off", "on", right, stop, up, "yes"]
+  background_dir: _background_noise_
+  validation_noise_file: running_tap.wav      # TFDS builder: this noise file is the validation silence source
+
+composition:
+  mode: balanced             # balanced (B, default) | mlperf_tfds (A, for the DS-CNN reference)
+  silence_percentage: 10.0   # kws_util.py flag default (unused by the reference code); % of the word count
+  unknown_percentage: 10.0   # kws_util.py flag default (unused by the reference code); % of the word count
+  data_seed: 0               # independent of the model seed: all model seeds see the same data
+  tfds_silence_hop_samples: 8000   # mode mlperf_tfds only: 1 s noise chunks every 0.5 s (TFDS builder)
+  # Train clips with a negative DC offset (every sample < 0, so max <= 0): excluded, see deviation 6.
+  # Found by scanning every clip of both archives (2026-11-16); none is in validation or test.
+  excluded_clips:
+    - bird/7014b07e_nohash_0.wav
+    - dog/7014b07e_nohash_0.wav
+    - dog/7014b07e_nohash_2.wav
+    - down/0165e0e8_nohash_0.wav
+    - five/7014b07e_nohash_0.wav
+    - five/7014b07e_nohash_1.wav
+    - four/7014b07e_nohash_0.wav
+    - four/7014b07e_nohash_1.wav
+    - happy/7014b07e_nohash_0.wav
+    - happy/7014b07e_nohash_1.wav
+    - left/0165e0e8_nohash_0.wav
+    - marvin/7014b07e_nohash_1.wav
+    - marvin/7014b07e_nohash_2.wav
+    - no/7014b07e_nohash_0.wav
+    - no/aeb99b1c_nohash_0.wav
+    - right/7014b07e_nohash_0.wav
+    - seven/0165e0e8_nohash_0.wav
+    - seven/7014b07e_nohash_0.wav
+    - sheila/7014b07e_nohash_0.wav
+    - sheila/7014b07e_nohash_1.wav
+    - stop/7014b07e_nohash_0.wav
+    - stop/7014b07e_nohash_1.wav
+    - three/ee4a907f_nohash_1.wav
+    - tree/7014b07e_nohash_0.wav
+    - two/7014b07e_nohash_0.wav
+    - two/ee4a907f_nohash_2.wav
+    - wow/7014b07e_nohash_0.wav
+    - yes/7014b07e_nohash_0.wav
+    - yes/7014b07e_nohash_1.wav
+    - zero/0165e0e8_nohash_1.wav
+    - zero/7014b07e_nohash_0.wav
+    - zero/7014b07e_nohash_1.wav
+
+audio:
+  sample_rate: 16000         # kws_util.py --sample_rate
+  clip_samples: 16000        # kws_util.py --clip_duration_ms 1000; shorter clips zero-padded at the end
+  scaling: clip_max          # get_dataset.py: wav / reduce_max(wav), BEFORE noise mixing.
+                             # A clip whose max is <= 0 cannot be scaled: the front end raises an error
+                             # naming it. The known ones are in composition.excluded_clips.
+
+features:
+  window_samples: 480        # kws_util.py --window_size_ms 30
+  hop_samples: 320           # kws_util.py --window_stride_ms 20
+  fft_length: 512            # tf.signal.stft fft_length=None -> next power of two
+  window: hann_periodic      # tf.signal.hann_window default (periodic=True)
+  spectrum: magnitude        # get_dataset.py: tf.abs(stfts), not power
+  n_mels: 40                 # get_dataset.py num_mel_bins
+  f_min: 20.0                # get_dataset.py lower_edge_hertz
+  f_max: 4000.0              # get_dataset.py upper_edge_hertz
+  mel_scale: tf_htk          # tf.signal.linear_to_mel_weight_matrix (HTK mel, DC bin excluded)
+  log_offset: 1.0e-6         # get_dataset.py: tf.math.log(mel + 1e-6), natural log
+  dct: tf_type2              # tf.signal.mfccs_from_log_mel_spectrograms: DCT-II * 1/sqrt(2 * n_mels)
+  n_mfcc: 10                 # kws_util.py --dct_coefficient_count
+  # -> 1 + (16000 - 480) // 320 = 49 frames x 10 coefficients = 490 inputs (no centering, no end padding)
+
+augmentation:                # train only, applied to the scaled waveform, seeded
+  copies: 8                  # K precomputed augmented train copies; epoch e uses copy 1 + (e mod K)
+  background_frequency: 0.8  # keras_model.py prepare_model_settings
+  background_volume: 0.1     # keras_model.py prepare_model_settings; volume ~ U(0, 0.1), then clip to [-1, 1]
+  time_shift_ms: 100.0       # uniform in +-100 ms. The reference applies no shift (its --time_shift_ms 100 flag is
+                             # unused). Chosen on validation accuracy, seed 0: 0.8349 (100 ms) vs 0.8198 (0 ms)
+
+normalization:
+  mode: per_coefficient      # 10 means and 10 stds, shared by the 49 frames
+  source: train_clean        # statistics from the un-augmented train copy only
+
+deviations:                  # from the MLPerf Tiny reference; repeated in the prepare_kws.py report
+  - "Composition: balanced (silence and unknown each 10 % of the word count) instead of the TFDS composition (all unknown words, 0.5 s-hop noise chunks). The reference's 85,511 train count is for the TFDS composition, so our train size differs."
+  - "Background noise: file, offset and volume are drawn per clip (seeded); the reference draws them once when the graph is built."
+  - "Background noise for training uses the 5 noise files that are not the validation silence source."
+  - "Time shift: +-100 ms applied to the train copies (chosen on validation accuracy); the reference never applies its 100 ms flag."
+  - "Unknown subset and silence offsets are redrawn for each augmented train copy (data_seed + k)."
+  - "32 train clips with negative DC offset (max <= 0) excluded; the reference divides by the negative maximum, which flips the sign and leaves amplitudes up to ~24."

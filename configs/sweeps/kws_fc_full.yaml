@@ -1,0 +1,18 @@
+model: kws_fc
+schemes: [A, B]
+mode: one_at_a_time          # vary one effect, others at hardware.yaml defaults
+effects: from_hardware_yaml  # use hw_effects.sweep_values
+seeds: [0, 1, 2]
+float_runs:                  # float folded checkpoints, one per seed (path + SHA-256 verified; no float training here)
+  0: runs/20261116-205932_kws_fc_float_s0_cc65
+  1: runs/20261116-210057_kws_fc_float_s1_533a
+  2: runs/20261116-210215_kws_fc_float_s2_2eb3
+finetune_epochs: 10          # hardware-aware fine-tune per sweep point
+finetune:
+  optimizer: adam
+  schedule: cosine           # cosine decay over all fine-tune steps, from lr to lr_end
+  lr: 1.0e-4
+  lr_end: 1.0e-6
+  batch_size: 100
+  checkpoint: last           # last epoch; validation is reported, not used for selection
+name: kws_fc_full

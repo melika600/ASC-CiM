@@ -1,0 +1,93 @@
+# Fixed hardware definitions (see docs/spec.md §2). Change only with a project decision.
+tile:
+  rows: 128            # logical rows (inputs / word lines)
+  cols: 128            # logical columns (outputs / source lines)
+  redundancy_rows: 8   # spares, 1 per 16 rows — not usable for weights
+  redundancy_cols: 8   # spares, 1 per 16 columns — not usable for weights
+  # Physical size is derived, not stored:
+  #   physical_rows = rows + redundancy_rows                 (136)
+  #   physical_cols = cols + redundancy_cols + ref_cols      (A: 136, B: 137)
+  # The Scheme B reference column is an extra physical column, not a redundancy spare.
+  sizes: [64, 128, 256]  # tile sizes of the tile-size study (rows = cols = size, redundancy = size/16).
+                         # rows/cols above stay the project tile; models.yaml is the oracle for 128 only.
+utilization:             # tile classes by programmed cells / logical cells of the tile
+  full_min: 0.90         # full: >= 90 %
+  half_min: 0.50         # half: 50-90 %; sparse: below
+fabric:
+  tile_budget: 32      # default; also report 24 and 16
+  tile_budget_alternatives: [24, 16]
+  grids: [[2, 2], [4, 4]]  # tile grids to report next to the budgets (4 and 16 tiles)
+schemes:
+  A:
+    name: differential
+    rows_per_input: 2
+    reference_column: false
+    layout: interleaved  # rows 2i/2i+1 = W+/W- of input i; "paired_arrays" is reserved, not implemented
+  B:
+    name: offset_reference
+    rows_per_input: 1
+    reference_column: true
+    offset_c: 0.5        # stored value of a zero weight (W' in [0,1])
+bias:
+  uses_crossbar_row: false
+  applied_at: column_offset_current   # assumption, pending advisor confirmation
+  split_layers: once_per_output       # added on row-tile 0 only (or at the combiner), never per tile
+device:
+  # Cell model: G = G_min + level * dG, levels 0 ... 2^b_w - 1, G_max = G_min + (2^b_w - 1) * dG.
+  # Provenance: published, digitized from figures (approximate) of M. Liehr, K. Beckmann, N. Cady,
+  # IEEE MDTS 2022 (HfOx RRAM):
+  #   g_lrs_uS, g_hrs_uS, g_on_off_ratio: Fig. 3 (LRS/HRS vs. compliance current), at
+  #     Icomp = 260 uA, the operating point stated in the text.
+  #   Switching variability sigma ~11 % (LRS) / ~35 % (HRS) of the state's conductance: Fig. 11
+  #     (variability vs. memory window), at MW ~ 11.6. Not used by the uniform noise model
+  #     (hw_effects.noise); input for the state-dependent model.
+  g_on_off_ratio: 11.6   # G_max / G_min (LRS ~ 160 uS, HRS ~ 72.5 kOhm = 13.8 uS). "inf" = ideal cell (G_min = 0).
+  g_lrs_uS: 160          # G_max in microsiemens (Liehr et al. 2022, Fig. 3)
+  g_hrs_uS: 13.8         # G_min in microsiemens (Liehr et al. 2022, Fig. 3)
+                         # The loader fails if g_lrs_uS / g_hrs_uS differs from g_on_off_ratio by more than 1 %.
+circuit:                 # column-current check. No invented values: TODO = "not evaluated".
+  v_read: TODO           # read voltage across a cell, in volts
+  modulator_i_max: TODO  # largest input current of the column modulator, in microamperes
+  current_scale: TODO    # modulator input current / column current (mirror gain; 1 if there is no mirror).
+                         # A column is flagged above modulator_i_max / current_scale.
+  stream_encoding: TODO  # bipolar: row duty = (1+u)/2 on every layer (also after the Stream ReLU)
+                         # | unipolar: duty = (1+u)/2 at the input, duty = u after the Stream ReLU
+hw_effects:
+  defaults: {b_out: 8, sigma: 0.0, b_w: 3, b_in: 5}
+  sweep_values:
+    b_out: [2, 3, 4, 5, 6, 8]
+    sigma: [0.0, 0.02, 0.05, 0.10, 0.20]   # fraction of w_max_cell, additive Gaussian
+    b_w: [1, 2, 3]
+    b_in: [2, 3, 4, 5]
+  clip:
+    per_layer: true
+    ema_momentum: 0.99
+    mode: ema_mse              # ema_mse (default): per batch, the clip minimizing E[(x - Q_b(x))^2] for the
+                               # layer's b_out, then EMA | ema_percentile (ablation): percentile below, then EMA
+    percentile: 99.9           # mode ema_percentile: this percentile of |pre-activation|; 100 = max
+    calibration_batches: 20    # clip start values: this many train batches through the hardware model itself
+    calibration_batch_size: 100
+                               # (all effects on, training noise on, no gradient) before fine-tuning
+  mse_search:                  # grid of candidate scales for clip.mode ema_mse and weight_range.mode mse
+    points: 100
+    min_fraction: 0.05         # candidates from min_fraction * max|x| to max|x|
+  input_clip:
+    mode: global               # global | per_coefficient (per-coefficient clips fold into the first-layer weight rows)
+    percentile: 99.9           # of |normalized train_clean features|; the value is computed and saved with the cache
+  weight_range:
+    mode: mse                  # mse (default): per layer, the scale minimizing ||W - Q(W)||^2 on the latent
+                               # weights for the scheme's level grid, recomputed every training forward pass
+                               # | max (ablation): max|W| | percentile
+    percentile: 99.9           # used only in mode percentile
+                               # In modes mse and percentile, weights beyond the scale saturate.
+  weight_equalization: none    # none (default) | cle: cross-layer equalization (Nagel et al., ICCV 2019) of
+                               # the folded checkpoint before mapping; the float function is unchanged
+  b_w_levels_B: odd            # odd: 2^b_w - 1 levels, zero weight exact (default) | full: 2^b_w levels,
+                               # reference between two levels, no zero weight (the KWS-FC ablation compares both)
+  noise:
+    clamp: nonnegative         # MODELING ASSUMPTION: a noisy cell is clamped at physical zero conductance
+                               # (G >= 0, not at G_min); no upper clamp
+    eval_seed_base: 0          # chip instance k uses seed eval_seed_base + k, for every sweep point and both schemes
+  eval_noise_instances: 5      # N_chip fixed noise samples at evaluation
+seeds: [0, 1, 2]
+accuracy_tolerance: 0.01       # "within 1 % of float"

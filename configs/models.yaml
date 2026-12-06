@@ -1,0 +1,95 @@
+# Model structures and EXPECTED tile counts (test oracles of the mapper).
+# Tiles: Scheme A = ceil(2*N_in/128) x ceil(N_out/128); Scheme B = ceil(N_in/128) x ceil(N_out/128).
+# Source: docs/overview.md §1. If code disagrees with these numbers, the code is wrong unless this file is updated.
+tile_rows: 128
+tile_cols: 128
+
+models:
+  kws_fc:
+    description: "KWS-FC, fully connected, chip candidate"
+    weights: 80640
+    expected_tiles: {A: 12, B: 6}
+    layers:
+      - {name: FC1, n_in: 490, n_out: 128, act: relu, expected_A: {r: 8, c: 1, tiles: 8}, expected_B: {r: 4, c: 1, tiles: 4}}
+      - {name: FC2, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: FC3, n_in: 128, n_out: 12, act: none, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+  kws_tc:
+    description: "KWS-TC, per-window time-convolutional (20 windows of 10x10 MFCC, output averaged), chip candidate"
+    weights: 15360
+    expected_tiles: {A: 5, B: 4}
+    layers:
+      - {name: TC1, n_in: 100, n_out: 64, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: PW1, n_in: 64, n_out: 64, act: relu, expected_A: {r: 1, c: 1, tiles: 1}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: PW2, n_in: 64, n_out: 64, act: relu, expected_A: {r: 1, c: 1, tiles: 1}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: FC, n_in: 64, n_out: 12, act: none, expected_A: {r: 1, c: 1, tiles: 1}, expected_B: {r: 1, c: 1, tiles: 1}}
+  ae_640:
+    description: "AE-640, MLPerf Tiny reference"
+    weights: 264192
+    expected_tiles: {A: 35, B: 18}
+    layers:
+      - {name: D1, n_in: 640, n_out: 128, act: relu, expected_A: {r: 10, c: 1, tiles: 10}, expected_B: {r: 5, c: 1, tiles: 5}}
+      - {name: E2, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: E3, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: E4, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Bottleneck, n_in: 128, n_out: 8, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd1, n_in: 8, n_out: 128, act: relu, expected_A: {r: 1, c: 1, tiles: 1}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd2, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd3, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd4, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Out, n_in: 128, n_out: 640, act: none, expected_A: {r: 2, c: 5, tiles: 10}, expected_B: {r: 1, c: 5, tiles: 5}}
+  ae_512:
+    description: "AE-512, 4-frame input, full depth, chip candidate"
+    weights: 231424
+    expected_tiles: {A: 31, B: 16}
+    layers:
+      - {name: D1, n_in: 512, n_out: 128, act: relu, expected_A: {r: 8, c: 1, tiles: 8}, expected_B: {r: 4, c: 1, tiles: 4}}
+      - {name: E2, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: E3, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: E4, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Bottleneck, n_in: 128, n_out: 8, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd1, n_in: 8, n_out: 128, act: relu, expected_A: {r: 1, c: 1, tiles: 1}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd2, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd3, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd4, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Out, n_in: 128, n_out: 512, act: none, expected_A: {r: 2, c: 4, tiles: 8}, expected_B: {r: 1, c: 4, tiles: 4}}
+  ae_256:
+    description: "AE-256, 2-frame input, full depth, chip candidate"
+    weights: 165888
+    expected_tiles: {A: 23, B: 12}
+    layers:
+      - {name: D1, n_in: 256, n_out: 128, act: relu, expected_A: {r: 4, c: 1, tiles: 4}, expected_B: {r: 2, c: 1, tiles: 2}}
+      - {name: E2, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: E3, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: E4, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Bottleneck, n_in: 128, n_out: 8, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd1, n_in: 8, n_out: 128, act: relu, expected_A: {r: 1, c: 1, tiles: 1}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd2, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd3, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd4, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Out, n_in: 128, n_out: 256, act: none, expected_A: {r: 2, c: 2, tiles: 4}, expected_B: {r: 1, c: 2, tiles: 2}}
+  ae_256s:
+    description: "AE-256S, 2-frame input, 2 hidden layers per side, chip candidate"
+    weights: 100352
+    expected_tiles: {A: 15, B: 8}
+    layers:
+      - {name: D1, n_in: 256, n_out: 128, act: relu, expected_A: {r: 4, c: 1, tiles: 4}, expected_B: {r: 2, c: 1, tiles: 2}}
+      - {name: E2, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Bottleneck, n_in: 128, n_out: 8, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd1, n_in: 8, n_out: 128, act: relu, expected_A: {r: 1, c: 1, tiles: 1}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Dd2, n_in: 128, n_out: 128, act: relu, expected_A: {r: 2, c: 1, tiles: 2}, expected_B: {r: 1, c: 1, tiles: 1}}
+      - {name: Out, n_in: 128, n_out: 256, act: none, expected_A: {r: 2, c: 2, tiles: 4}, expected_B: {r: 1, c: 2, tiles: 2}}
+  ds_cnn:
+    description: "KWS DS-CNN, MLPerf Tiny reference (accuracy baseline; mapped for tile counts only)"
+    weights: 22016
+    expected_tiles: {A: 46, B: 26}
+    layers:
+      - {name: conv1, type: conv_im2col, n_in: 40, n_out: 64, positions: 125, expected_A: {tiles: 1}, expected_B: {tiles: 1}}
+      - {name: dw1, type: depthwise, channels: 64, rows_per_channel: 9, positions: 125, expected_A: {channels_per_tile: 7, tiles: 10}, expected_B: {channels_per_tile: 14, tiles: 5}}
+      - {name: pw1, type: conv_im2col, n_in: 64, n_out: 64, positions: 125, expected_A: {tiles: 1}, expected_B: {tiles: 1}}
+      - {name: dw2, type: depthwise, channels: 64, rows_per_channel: 9, positions: 125, expected_A: {channels_per_tile: 7, tiles: 10}, expected_B: {channels_per_tile: 14, tiles: 5}}
+      - {name: pw2, type: conv_im2col, n_in: 64, n_out: 64, positions: 125, expected_A: {tiles: 1}, expected_B: {tiles: 1}}
+      - {name: dw3, type: depthwise, channels: 64, rows_per_channel: 9, positions: 125, expected_A: {channels_per_tile: 7, tiles: 10}, expected_B: {channels_per_tile: 14, tiles: 5}}
+      - {name: pw3, type: conv_im2col, n_in: 64, n_out: 64, positions: 125, expected_A: {tiles: 1}, expected_B: {tiles: 1}}
+      - {name: dw4, type: depthwise, channels: 64, rows_per_channel: 9, positions: 125, expected_A: {channels_per_tile: 7, tiles: 10}, expected_B: {channels_per_tile: 14, tiles: 5}}
+      - {name: pw4, type: conv_im2col, n_in: 64, n_out: 64, positions: 125, expected_A: {tiles: 1}, expected_B: {tiles: 1}}
+      - {name: fc, type: dense, n_in: 64, n_out: 12, positions: 1, expected_A: {tiles: 1}, expected_B: {tiles: 1}}
